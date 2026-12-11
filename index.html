@@ -151,8 +151,8 @@ window.addEventListener("devicemotion",function(e){
   if(lx===null){lx=a.x;ly=a.y;lz=a.z;return;}
   const dx=a.x-lx,dy=a.y-ly,dz=a.z-lz,f=Math.hypot(dx,dy,dz);
   lx=a.x;ly=a.y;lz=a.z;
-  if(f>1.5){jx+=dx*4.5;jy+=dy*4.5;}
-  if(f>8)run();
+  if(f>0.6){const m=Math.min(f*1.4,18);jx+=dx*m;jy+=dy*m;}
+  if(f>4.5)run();
 });
 </script>
 </body>
