@@ -55,7 +55,7 @@ const S3=["но через пять минут тебе станет лень.",
 
 function g(id){return document.getElementById(id);}
 const trig=g("trig"),orb=g("orb"),txt=g("txt"),hint=g("hint"),btns=g("btns"),lava=g("lava"),stage=g("stage"),cvs=g("fx"),ctx=cvs.getContext("2d");
-let busy=0,last="",vp=0,t0=0,jx=0,jy=0,on=0,lx=0,ly=0,lz=0;
+let busy=0,last="",vp=0,t0=0,jx=0,jy=0,on=0,lx=null,ly=null,lz=null;
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
 const W=cvs.width=360,H=cvs.height=360,C=180;
 const sp=[];
@@ -112,6 +112,7 @@ function sens(){
 }
 trig.onclick=function(){sens();run();};
 g("again").onclick=function(){sens();run();};
+document.body.addEventListener("touchstart",sens,{once:true});
 
 g("share").onclick=function(){
   if(!last)return;
@@ -140,17 +141,18 @@ window.addEventListener("mousemove",function(e){
 });
 window.addEventListener("deviceorientation",function(e){
   if(e.gamma===null)return;
-  const x=Math.max(-1,Math.min(1,e.gamma/30)),y=Math.max(-1,Math.min(1,(e.beta-45)/30));
-  lava.style.transform="translate("+(-x*32)+"px,"+(-y*32)+"px)";
-  stage.style.transform="translate("+(x*14)+"px,"+(y*14)+"px)";
-  jx=x*24;jy=y*24;
+  const x=Math.max(-1,Math.min(1,e.gamma/25)),y=Math.max(-1,Math.min(1,(e.beta-45)/25));
+  lava.style.transform="translate("+(-x*35)+"px,"+(-y*35)+"px)";
+  stage.style.transform="translate("+(x*16)+"px,"+(y*16)+"px)";
+  jx=x*28;jy=y*28;
 });
 window.addEventListener("devicemotion",function(e){
-  const a=e.accelerationIncludingGravity;if(!a)return;
+  const a=e.acceleration||e.accelerationIncludingGravity;if(!a)return;
+  if(lx===null){lx=a.x;ly=a.y;lz=a.z;return;}
   const dx=a.x-lx,dy=a.y-ly,dz=a.z-lz,f=Math.hypot(dx,dy,dz);
   lx=a.x;ly=a.y;lz=a.z;
-  if(f>4){jx+=dx*2.5;jy+=dy*2.5;}
-  if(f>19)run();
+  if(f>1.5){jx+=dx*4.5;jy+=dy*4.5;}
+  if(f>8)run();
 });
 </script>
 </body>
