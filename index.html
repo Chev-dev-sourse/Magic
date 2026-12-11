@@ -129,7 +129,7 @@ function sens(){
   if(typeof DeviceMotionEvent!=="undefined"&&DeviceMotionEvent.requestPermission)DeviceMotionEvent.requestPermission().catch(function(){});
   if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().catch(function(){});
 }
-trig.onclick=function(){sens();run();};
+trig.onclick=function(){sens();if(!("ontouchstart" in window))run();};
 g("again").onclick=function(){sens();run();};
 document.body.addEventListener("touchstart",sens,{once:true});
 
@@ -170,8 +170,8 @@ window.addEventListener("devicemotion",function(e){
   if(lx===null){lx=a.x;ly=a.y;lz=a.z;return;}
   const dx=a.x-lx,dy=a.y-ly,dz=a.z-lz,f=Math.hypot(dx,dy,dz);
   lx=a.x;ly=a.y;lz=a.z;
-  if(f>0.6){const m=Math.min(f*1.4,18);jx+=dx*m;jy+=dy*m;}
-  if(f>4.5)shakeStep();
+  if(f>1.2){const m=Math.min(f*1.3,18);jx+=dx*m;jy+=dy*m;}
+if(f>9.5)shakeStep();
 });
 </script>
 </body>
