@@ -55,7 +55,7 @@ const S3=["но через пять минут тебе станет лень.",
 
 function g(id){return document.getElementById(id);}
 const trig=g("trig"),orb=g("orb"),txt=g("txt"),hint=g("hint"),btns=g("btns"),lava=g("lava"),stage=g("stage"),cvs=g("fx"),ctx=cvs.getContext("2d");
-let busy=0,last="",vp=0,t0=0,jx=0,jy=0,on=0,lx=null,ly=null,lz=null;
+let busy=0,last="",vp=0,t0=0,jx=0,jy=0,on=0,lx=null,ly=null,lz=null,shaking=0,stopT=0;
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
 const W=cvs.width=360,H=cvs.height=360,C=180;
 const sp=[];
@@ -104,7 +104,26 @@ function run(){
     if(navigator.vibrate)navigator.vibrate(70);
   },5000);
 }
-
+function shakeStep(){
+  if(busy)return;
+  if(!shaking){
+    shaking=1;
+    hint.classList.add("hide");
+    txt.classList.remove("show");
+    btns.classList.remove("show");
+    orb.classList.add("spin");
+  }
+  if(navigator.vibrate)navigator.vibrate(25);
+  clearTimeout(stopT);
+  stopT=setTimeout(function(){
+    shaking=0;
+    orb.classList.remove("spin");
+    let r="";
+    do{r=Math.random()<.6?pick(READY):pick(S1)+" "+pick(S2)+" "+pick(S3);}while(r===last);
+    last=r;txt.textContent=r;txt.classList.add("show");btns.classList.add("show");
+    if(navigator.vibrate)navigator.vibrate(70);
+  },650);
+}
 function sens(){
   if(on)return;on=1;
   if(typeof DeviceMotionEvent!=="undefined"&&DeviceMotionEvent.requestPermission)DeviceMotionEvent.requestPermission().catch(function(){});
